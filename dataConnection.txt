@@ -1,1 +1,26 @@
-Welcom  to aadi
+import pymysql
+
+# Establish the connection
+connection = pymysql.connect(
+    host="localhost",  # Server IP or domain name
+    user="your_username",  # Database username
+    password="your_password",  # Database password
+    database="your_db_name",  # Target database name
+    port=3306,  # Default MySQL port
+    cursorclass=pymysql.cursors.DictCursor,  # Returns rows as dictionaries
+)
+
+try:
+  with connection.cursor() as cursor:
+    # Execute a sample query
+    sql = "SELECT * FROM your_table LIMIT 5"
+    cursor.execute(sql)
+
+    # Fetch and print results
+    results = cursor.fetchall()
+    for row in results:
+      print(row)
+
+finally:
+  # Always close the connection
+  connection.close()
